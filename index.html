@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#f4f2e9" />
 <title>HANS'S DINING</title>
+.brand {
+  animation: titleReveal 3s ease-in-out infinite alternate !important;
+}
+
+.hero::before {
+  animation: organicFloat 3s ease-in-out infinite alternate !important;
+}
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
 :root{--bg:#f3f2e9;--surface:#fbfbf6;--ink:#252b24;--muted:#7b8276;--green:#64775b;--green-dark:#314735;--line:#dce1d5;--pale:#e8ede3;--accent:#b2a27c;--shadow:none}
@@ -190,7 +197,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 8% 8%,rgba
   <button class="send" id="send">딸에게 주문서 보내기　→</button>
   <p class="hint">선택한 메뉴를 카카오톡 등으로 공유할 수 있어요.</p>
 </section>
-<footer class="footer"><div class="closing">제때 꼭 식사 챙겨드십시오!</div><p>아빠의 든든한 한 끼를 위해, 사랑을 담아.</p></footer>
+<footer class="footer"><div class="closing">제때 꼭 식사 챙겨드십시오!</div><p>아빠의 든든한 한 끼를 위해.</p></footer>
 </main>
 <div class="toast" id="toast"></div>
 <script>
