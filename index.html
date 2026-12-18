@@ -107,8 +107,14 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 8% 8%,rgba
 .hero-copy p{font-size:15px;color:#354338;line-height:1.9}
 .hero-copy small{color:#858d7d;letter-spacing:.08em}
 .hero-photo{min-height:440px;aspect-ratio:1.51;border-radius:2px 112px 2px 112px;background:#dfe6d9;box-shadow:18px 18px 0 rgba(202,211,193,.34)}
-.hero-photo:after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.55);pointer-events:none}
-.hero-photo img{object-position:center;}
+.hero-photo:after {
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius: 2px 100px 2px 100px;
+  pointer-events:none;
+}.hero-photo img{object-position:center;}
 .photo-placeholder{background:linear-gradient(135deg,#e7ecdf,#d9e2d3);color:#4b6049}
 .photo-placeholder .sun{font-size:38px;color:#819477}
 .intro{margin-bottom:24px;align-items:center}
