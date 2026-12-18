@@ -16,6 +16,7 @@
   min-width: 0;
   width: 100%;
   min-height: 420px;
+  align-items: start;
   margin: 34px 0 66px;
   background: transparent;
   overflow: hidden;
@@ -33,7 +34,7 @@
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 18px;border-bottom:1px solid var(--line);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{border:1px solid transparent;background:transparent;color:#697267;padding:9px 14px;font:600 12px 'Noto Sans KR',sans-serif;white-space:nowrap;cursor:pointer;transition:.15s}.tab.active{background:var(--green-dark);border-color:var(--green-dark);color:#fff}.section-title{display:flex;align-items:baseline;gap:12px;margin:24px 0 14px}.section-title h3{font-size:16px;letter-spacing:-.04em;margin:0}.section-title span{font:600 9px 'DM Sans',sans-serif;color:#899287;letter-spacing:.16em}.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.menu-item{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);padding:16px 18px;color:var(--ink);cursor:pointer;min-height:60px;transition:background .16s,border-color .16s}.menu-item:hover{border-color:#aab8a8;background:#fbfcfa}.menu-item:active{transform:scale(.995)}.menu-item .name{font-size:13px;font-weight:600}.menu-item .check{width:19px;height:19px;border:1px solid #cbd2c8;display:grid;place-items:center;flex:none;color:transparent;font-size:11px}.menu-item.selected{border-color:var(--green);background:#eef2ed}.menu-item.selected .check{background:var(--green-dark);border-color:var(--green-dark);color:white}
 .selection{margin-top:52px;background:#eef1eb;border:1px solid #dfe5dc;padding:28px 30px}.selection-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.selection h2{font-size:18px;letter-spacing:-.045em;margin:0}.clear{border:0;background:transparent;color:#667366;text-decoration:underline;text-underline-offset:3px;font:500 11px 'Noto Sans KR',sans-serif;cursor:pointer}.selected-list{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0 5px}.chip{background:#fff;border:1px solid #dce2d9;padding:7px 11px;font-size:11px;color:#455447}.empty{font-size:12px;color:#818a80;margin:14px 0 4px}.note-label{display:block;font-size:12px;font-weight:700;margin:22px 0 8px}.note{width:100%;min-height:82px;resize:vertical;border:1px solid #d8ded5;padding:13px;background:#fff;color:var(--ink);font:12px 'Noto Sans KR',sans-serif;outline:none}.note:focus{border-color:var(--green)}.send{width:100%;border:0;background:var(--green-dark);color:white;padding:17px 18px;margin-top:14px;font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer;transition:background .15s}.send:hover{background:#3d5944}.hint{text-align:center;color:#788477;font-size:10px;margin:10px 0 0}
 .footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0 0;margin-top:28px;border-top:1px solid #d5dad2;color:#667366}.footer .closing{font-size:15px;font-weight:700;letter-spacing:-.035em}.footer p{font-size:10px;margin:0;color:#858d83}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#263d2e;color:white;padding:11px 17px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:680px){.wrap{padding:18px 17px 42px}.topline{font-size:9px}.hero{grid-template-columns:1fr;margin:22px 0 42px;min-height:0}.hero-photo{min-height:0;aspect-ratio:1.51;order:0}.hero-copy{padding:26px 0 0;order:1}.brand{font-size:50px;margin-bottom:20px}.eyebrow{margin-bottom:14px}.hero-copy p{font-size:13px}.intro h2{font-size:19px}.menu-grid{gap:7px}.menu-item{padding:13px 11px;min-height:56px}.menu-item .name{font-size:12px}.selection{padding:21px 17px;margin-top:38px}.footer{align-items:flex-start;flex-direction:column;gap:5px}.section-title{margin-top:19px}}
+@media(max-width:680px){.wrap{padding:18px 17px 42px}.topline{font-size:9px}.hero{grid-template-columns:1fr;margin:22px 0 42px;min-height:0}{min-height:0;aspect-ratio:1.51;order:0}.hero-copy{padding:26px 0 0;order:1}.brand{font-size:50px;margin-bottom:20px}.eyebrow{margin-bottom:14px}.hero-copy p{font-size:13px}.intro h2{font-size:19px}.menu-grid{gap:7px}.menu-item{padding:13px 11px;min-height:56px}.menu-item .name{font-size:12px}.selection{padding:21px 17px;margin-top:38px}.footer{align-items:flex-start;flex-direction:column;gap:5px}.section-title{margin-top:19px}}
 
 
 /* HANS'S DINING - Organic Motion */
@@ -61,7 +62,7 @@ body {
   animation: organicFloat 12s ease-in-out infinite alternate;
 }
 
-.hero-photo {
+ {
   border-radius: 48% 0 0 0;
   animation: photoReveal 1.2s ease both;
 }
@@ -116,8 +117,9 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 8% 8%,rgba
 .topline{border-bottom-color:#cbd3c5;color:var(--green-dark);letter-spacing:.23em}
 .hero-photo {
   position: relative;
+  width: 100%;
   min-width: 0;
-  min-height: 440px;
+  min-height: 0;
   aspect-ratio: 1.51;
   border-radius: 2px 112px 2px 112px;
   background: #dfe6d9;
