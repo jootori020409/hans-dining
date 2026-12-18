@@ -105,8 +105,34 @@ body {
 body{background:var(--bg);background-image:radial-gradient(ellipse at 8% 8%,rgba(166,181,147,.14),transparent 28%),radial-gradient(ellipse at 92% 45%,rgba(194,184,145,.12),transparent 25%)}
 .wrap{max-width:1200px;padding-top:26px}
 .topline{border-bottom-color:#cbd3c5;color:var(--green-dark);letter-spacing:.23em}
-.hero{position:relative;grid-template-columns:.82fr 1.18fr;gap:38px;min-height:440px;margin:42px 0 76px;align-items:center}
-.hero-copy{position:relative;padding:48px 0 48px 18px;z-index:1}
+.hero-photo {
+  position: relative;
+  min-height: 440px;
+  aspect-ratio: 1.51;
+  border-radius: 2px 112px 2px 112px;
+  background: #dfe6d9;
+  box-shadow: 18px 18px 0 rgba(202,211,193,.34);
+  overflow: hidden;
+}
+
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 2px 100px 2px 100px;
+  pointer-events: none;
+}.hero-copy{position:relative;padding:48px 0 48px 18px;z-index:1}
 .hero-copy:before{content:"";position:absolute;left:-18px;top:34px;width:1px;height:calc(100% - 68px);background:linear-gradient(180deg,transparent,#a8b69e 18%,#a8b69e 82%,transparent)}
 .eyebrow{display:flex;align-items:center;gap:10px;color:#72846a;letter-spacing:.2em}
 .eyebrow:before{content:"✳";font-size:13px;color:#9ba982;letter-spacing:0}
