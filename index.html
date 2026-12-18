@@ -107,6 +107,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 8% 8%,rgba
 .topline{border-bottom-color:#cbd3c5;color:var(--green-dark);letter-spacing:.23em}
 .hero-photo {
   position: relative;
+  min-width: 0;
   min-height: 440px;
   aspect-ratio: 1.51;
   border-radius: 2px 112px 2px 112px;
@@ -121,7 +122,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 8% 8%,rgba
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: right center;
   display: block;
 }
 
@@ -132,7 +133,8 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 8% 8%,rgba
   border: 1px solid rgba(255,255,255,.55);
   border-radius: 2px 100px 2px 100px;
   pointer-events: none;
-}.hero-copy{position:relative;padding:48px 0 48px 18px;z-index:1}
+}
+.hero-copy{position:relative;padding:48px 0 48px 18px;z-index:1}
 .hero-copy:before{content:"";position:absolute;left:-18px;top:34px;width:1px;height:calc(100% - 68px);background:linear-gradient(180deg,transparent,#a8b69e 18%,#a8b69e 82%,transparent)}
 .eyebrow{display:flex;align-items:center;gap:10px;color:#72846a;letter-spacing:.2em}
 .eyebrow:before{content:"✳";font-size:13px;color:#9ba982;letter-spacing:0}
@@ -216,8 +218,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 8% 8%,rgba
   </div>
   <div class="hero-photo">
     <div class="photo-placeholder" id="photoPlaceholder"><div class="sun">✳</div><strong>아빠와 함께한 사진을 넣어주세요</strong><span>사진 파일명을 family-photo.jpg로 저장하면 여기에 표시돼요.</span></div>
-    <img src="family-photo.jpg?v=2 alt="아빠와 함께한 사진" onload="document.getElementById('photoPlaceholder').style.display='none'" onerror="this.style.display='none'" />
-  </div>
+    <img src="family-photo.jpg?v=3" alt="아빠와 함께한 사진" onload="document.getElementById('photoPlaceholder').style.display='none'" onerror="this.style.display='none'" />  </div>
 </header>
 <div class="intro"><div><h2>오늘의 메뉴 고르기</h2><p>먹고 싶은 메뉴를 눌러 담아주세요.</p></div><div class="count" id="count">0개 선택</div></div>
 <nav class="tabs" id="tabs"></nav>
