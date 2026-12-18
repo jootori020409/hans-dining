@@ -18,6 +18,89 @@
 .footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0 0;margin-top:28px;border-top:1px solid #d5dad2;color:#667366}.footer .closing{font-size:15px;font-weight:700;letter-spacing:-.035em}.footer p{font-size:10px;margin:0;color:#858d83}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#263d2e;color:white;padding:11px 17px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:680px){.wrap{padding:18px 17px 42px}.topline{font-size:9px}.hero{grid-template-columns:1fr;margin:22px 0 42px;min-height:0}.hero-photo{min-height:0;aspect-ratio:1.51;order:0}.hero-copy{padding:26px 0 0;order:1}.brand{font-size:50px;margin-bottom:20px}.eyebrow{margin-bottom:14px}.hero-copy p{font-size:13px}.intro h2{font-size:19px}.menu-grid{gap:7px}.menu-item{padding:13px 11px;min-height:56px}.menu-item .name{font-size:12px}.selection{padding:21px 17px;margin-top:38px}.footer{align-items:flex-start;flex-direction:column;gap:5px}.section-title{margin-top:19px}}
 
+
+/* HANS'S DINING - Organic Motion */
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 38% 62% 65% 35% / 45% 40% 60% 55%;
+  background: #e4e9dd;
+  top: -45px;
+  left: -85px;
+  z-index: -1;
+  animation: organicFloat 12s ease-in-out infinite alternate;
+}
+
+.hero-photo {
+  border-radius: 48% 0 0 0;
+  animation: photoReveal 1.2s ease both;
+}
+
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255,255,255,.35);
+  pointer-events: none;
+}
+
+.brand {
+  animation: titleReveal 1s ease both;
+}
+
+@keyframes organicFloat {
+  0% {
+    transform: rotate(0deg) translate(0,0) scale(1);
+  }
+  100% {
+    transform: rotate(18deg) translate(18px,12px) scale(1.12);
+  }
+}
+
+@keyframes photoReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+ 
 /* Natural / botanical art direction */
 body{background:var(--bg);background-image:radial-gradient(ellipse at 8% 8%,rgba(166,181,147,.14),transparent 28%),radial-gradient(ellipse at 92% 45%,rgba(194,184,145,.12),transparent 25%)}
 .wrap{max-width:1200px;padding-top:26px}
