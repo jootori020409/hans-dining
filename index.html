@@ -1,90 +1,524 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#f4f2e9" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f2e9">
 <title>HANS'S DINING</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap');
-:root{--bg:#f3f2e9;--surface:#fbfbf6;--ink:#252b24;--muted:#7b8276;--green:#64775b;--green-dark:#314735;--line:#dce1d5;--pale:#e8ede3;--accent:#b2a27c;--shadow:none}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',sans-serif;line-height:1.6}.wrap{max-width:1160px;margin:auto;padding:30px 34px 68px}
-.topline{display:flex;justify-content:space-between;align-items:center;padding:0 0 16px;border-bottom:1px solid #cfd4ca;font:700 10px 'DM Sans',sans-serif;letter-spacing:.2em;color:var(--green-dark)}.topline span:last-child{font-weight:500;color:var(--muted);letter-spacing:.12em}
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
-  min-width: 0;
-  width: 100%;
-  min-height: 420px;
-  align-items: start;
-  margin: 34px 0 66px;
-  background: transparent;
-  overflow: hidden;
-}
-  .hero-photo img {
-  width:100%;
-  height:100%;
-  position:absolute;
-  inset:0;
-  object-fit:cover;
-  object-position: 50% center;
-  display:block;
-}
-.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 20px}.intro h2{font-size:22px;letter-spacing:-.055em;margin:0;font-weight:700}.intro p{font-size:12px;color:var(--muted);margin:5px 0 0}.count{border:1px solid #cdd5ca;background:transparent;color:var(--green-dark);font:700 11px 'DM Sans',sans-serif;padding:8px 12px;white-space:nowrap}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 18px;border-bottom:1px solid var(--line);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{border:1px solid transparent;background:transparent;color:#697267;padding:9px 14px;font:600 12px 'Noto Sans KR',sans-serif;white-space:nowrap;cursor:pointer;transition:.15s}.tab.active{background:var(--green-dark);border-color:var(--green-dark);color:#fff}.section-title{display:flex;align-items:baseline;gap:12px;margin:24px 0 14px}.section-title h3{font-size:16px;letter-spacing:-.04em;margin:0}.section-title span{font:600 9px 'DM Sans',sans-serif;color:#899287;letter-spacing:.16em}.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.menu-item{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);padding:16px 18px;color:var(--ink);cursor:pointer;min-height:60px;transition:background .16s,border-color .16s}.menu-item:hover{border-color:#aab8a8;background:#fbfcfa}.menu-item:active{transform:scale(.995)}.menu-item .name{font-size:13px;font-weight:600}.menu-item .check{width:19px;height:19px;border:1px solid #cbd2c8;display:grid;place-items:center;flex:none;color:transparent;font-size:11px}.menu-item.selected{border-color:var(--green);background:#eef2ed}.menu-item.selected .check{background:var(--green-dark);border-color:var(--green-dark);color:white}
-.selection{margin-top:52px;background:#eef1eb;border:1px solid #dfe5dc;padding:28px 30px}.selection-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.selection h2{font-size:18px;letter-spacing:-.045em;margin:0}.clear{border:0;background:transparent;color:#667366;text-decoration:underline;text-underline-offset:3px;font:500 11px 'Noto Sans KR',sans-serif;cursor:pointer}.selected-list{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0 5px}.chip{background:#fff;border:1px solid #dce2d9;padding:7px 11px;font-size:11px;color:#455447}.empty{font-size:12px;color:#818a80;margin:14px 0 4px}.note-label{display:block;font-size:12px;font-weight:700;margin:22px 0 8px}.note{width:100%;min-height:82px;resize:vertical;border:1px solid #d8ded5;padding:13px;background:#fff;color:var(--ink);font:12px 'Noto Sans KR',sans-serif;outline:none}.note:focus{border-color:var(--green)}.send{width:100%;border:0;background:var(--green-dark);color:white;padding:17px 18px;margin-top:14px;font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer;transition:background .15s}.send:hover{background:#3d5944}.hint{text-align:center;color:#788477;font-size:10px;margin:10px 0 0}
-.footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0 0;margin-top:28px;border-top:1px solid #d5dad2;color:#667366}.footer .closing{font-size:15px;font-weight:700;letter-spacing:-.035em}.footer p{font-size:10px;margin:0;color:#858d83}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#263d2e;color:white;padding:11px 17px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:680px){.wrap{padding:18px 17px 42px}.topline{font-size:9px}.hero{grid-template-columns:1fr;margin:22px 0 42px;min-height:0}{min-height:0;aspect-ratio:1.51;order:0}.hero-copy{padding:26px 0 0;order:1}.brand{font-family:font-size:50px;margin-bottom:20px}.eyebrow{margin-bottom:14px}.hero-copy p{font-size:13px}.intro h2{font-size:19px}.menu-grid{gap:7px}.menu-item{padding:13px 11px;min-height:56px}.menu-item .name{font-size:12px}.selection{padding:21px 17px;margin-top:38px}.footer{align-items:flex-start;flex-direction:column;gap:5px}.section-title{margin-top:19px}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Lexend:wght@400;500;600;700;800&display=swap');
 
+:root {
+  --bg: #f3f2e9;
+  --surface: #fbfbf6;
+  --ink: #252b24;
+  --muted: #7b8276;
+  --green: #64775b;
+  --green-dark: #314735;
+  --line: #dce1d5;
+}
 
-/* HANS'S DINING - Organic Motion */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
+  margin: 0;
   position: relative;
   overflow-x: hidden;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 8% 8%, rgba(166,181,147,.14), transparent 28%),
+    radial-gradient(ellipse at 92% 45%, rgba(194,184,145,.12), transparent 25%);
+  color: var(--ink);
+  font-family: 'Noto Sans KR', sans-serif;
+  line-height: 1.6;
 }
+
+.wrap {
+  max-width: 1200px;
+  margin: auto;
+  padding: 26px 34px 68px;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #cbd3c5;
+  color: var(--green-dark);
+  font: 700 10px 'DM Sans', sans-serif;
+  letter-spacing: .23em;
+}
+
+.topline span:last-child {
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: .12em;
+}
+
+/* Hero */
 
 .hero {
   position: relative;
   isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+  min-height: 420px;
+  margin: 34px 0 66px;
+  overflow: hidden;
 }
 
 .hero::before {
   content: "";
   position: absolute;
+  z-index: -1;
+  top: -45px;
+  left: -85px;
   width: 230px;
   height: 230px;
   border-radius: 38% 62% 65% 35% / 45% 40% 60% 55%;
   background: #e4e9dd;
-  top: -45px;
-  left: -85px;
-  z-index: -1;
-  animation: organicFloat 12s ease-in-out infinite alternate;
+  animation: organicFloat 3s ease-in-out infinite alternate;
 }
 
- {
-  border-radius: 48% 0 0 0;
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: 48px 0 48px 18px;
+}
+
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  left: -18px;
+  width: 1px;
+  height: calc(100% - 68px);
+  background: linear-gradient(180deg, transparent, #a8b69e 18%, #a8b69e 82%, transparent);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: #72846a;
+  letter-spacing: .2em;
+}
+
+.eyebrow::before {
+  content: "✳";
+  color: #9ba982;
+  font-size: 13px;
+}
+
+.brand {
+  margin: 0 0 20px;
+  color: #344b39;
+  font-family: 'Lexend', sans-serif;
+  font-size: clamp(54px, 6.4vw, 82px);
+  font-weight: 600;
+  letter-spacing: -.09em;
+  line-height: .9;
+  animation: titleReveal 3s ease-in-out infinite alternate;
+}
+
+.hero-rule {
+  width: 54px;
+  height: 1px;
+  margin-bottom: 23px;
+  background: #9ba982;
+}
+
+.hero-copy p {
+  color: #354338;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-copy small {
+  display: block;
+  color: #858d7d;
+  font-size: 12px;
+  letter-spacing: .08em;
+  line-height: 1.45;
+}
+
+.hero-photo {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1.51;
+  overflow: hidden;
+  border-radius: 2px 112px 2px 112px;
+  background: #dfe6d9;
+  box-shadow: 0 18px 0 rgba(202,211,193,.34);
   animation: photoReveal 1.2s ease both;
+}
+
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
 }
 
 .hero-photo::after {
   content: "";
   position: absolute;
-  inset: 0;
-  border: 1px solid rgba(255,255,255,.35);
+  inset: 12px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 2px 100px 2px 100px;
   pointer-events: none;
 }
 
-.brand {
-  animation: titleReveal 1s ease both;
+.photo-placeholder {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #e7ecdf, #d9e2d3);
+  color: #4b6049;
+  text-align: center;
+  font-size: 12px;
 }
 
+.photo-placeholder .sun {
+  color: #819477;
+  font-size: 38px;
+}
+
+/* Menu */
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.intro h2 {
+  margin: 0;
+  color: #344b39;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -.055em;
+}
+
+.intro p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .01em;
+}
+
+.count {
+  padding: 9px 16px;
+  border: 1px solid #c4cebd;
+  border-radius: 99px;
+  background: rgba(255,255,255,.38);
+  color: var(--green-dark);
+  font: 700 11px 'DM Sans', sans-serif;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d5ddcf;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  padding: 10px 17px;
+  border: 1px solid #d8dfd2;
+  border-radius: 99px;
+  background: rgba(255,255,255,.34);
+  color: #687666;
+  font: 600 12px 'Noto Sans KR', sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: .15s;
+}
+
+.tab.active {
+  border-color: #405943;
+  background: #405943;
+  color: #fff;
+}
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+  margin: 28px 0 16px;
+}
+
+.section-title::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 8px;
+  background: #9aaa88;
+}
+
+.section-title h3 {
+  margin: 0;
+  color: #354a38;
+  font-size: 17px;
+  letter-spacing: -.04em;
+}
+
+.section-title span {
+  color: #8b9882;
+  font: 600 9px 'DM Sans', sans-serif;
+  letter-spacing: .16em;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 17px 19px;
+  border: 1px solid #e0e4da;
+  border-radius: 3px 20px 3px 20px;
+  background: rgba(255,255,251,.84);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background .16s, border-color .16s;
+}
+
+.menu-item:hover {
+  border-color: #aab99f;
+  background: #f9fbf5;
+}
+
+.menu-item:active {
+  transform: scale(.995);
+}
+
+.menu-item .name {
+  color: #343d33;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.menu-item .check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  border: 1px solid #cbd5c4;
+  border-radius: 50%;
+  color: transparent;
+  font-size: 11px;
+}
+
+.menu-item.selected {
+  border-color: #758b6e;
+  background: #eaf0e5;
+}
+
+.menu-item.selected .check {
+  border-color: #405943;
+  background: #405943;
+  color: white;
+}
+
+/* Order */
+
+.selection {
+  margin-top: 58px;
+  padding: 30px 32px;
+  border: 1px solid #d9e0d3;
+  border-radius: 4px 34px 4px 34px;
+  background: linear-gradient(125deg, #e9eee4, #f0f1e8);
+}
+
+.selection-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.selection h2 {
+  margin: 0;
+  color: #354a38;
+  font-size: 18px;
+  letter-spacing: -.045em;
+}
+
+.clear {
+  border: 0;
+  background: transparent;
+  color: #667366;
+  font: 500 11px 'Noto Sans KR', sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.selected-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 17px 0 5px;
+}
+
+.chip {
+  padding: 8px 13px;
+  border: 1px solid #d5dfd0;
+  border-radius: 99px;
+  background: #fbfcf8;
+  color: #405641;
+  font-size: 11px;
+}
+
+.empty {
+  margin: 14px 0 4px;
+  color: #818a80;
+  font-size: 12px;
+}
+
+.note-label {
+  display: block;
+  margin: 22px 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.note {
+  width: 100%;
+  min-height: 82px;
+  padding: 13px;
+  border: 1px solid #d8e0d2;
+  border-radius: 3px 14px 3px 14px;
+  outline: none;
+  background: #fffefa;
+  color: var(--ink);
+  font: 12px 'Noto Sans KR', sans-serif;
+  resize: vertical;
+}
+
+.note:focus {
+  border-color: var(--green);
+}
+
+.send {
+  width: 100%;
+  margin-top: 14px;
+  padding: 17px 18px;
+  border: 0;
+  border-radius: 3px 18px 3px 18px;
+  background: #405943;
+  color: white;
+  font: 700 13px 'Noto Sans KR', sans-serif;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.send:hover {
+  background: #526d55;
+}
+
+.hint {
+  margin: 10px 0 0;
+  color: #788477;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* Footer */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 28px;
+  padding-top: 26px;
+  border-top: 1px solid #d2dacd;
+  color: #657563;
+}
+
+.footer .closing {
+  color: #405943;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+.footer p {
+  margin: 0;
+  color: #858d83;
+  font-size: 10px;
+}
+
+.toast {
+  position: fixed;
+  z-index: 5;
+  bottom: 24px;
+  left: 50%;
+  padding: 11px 17px;
+  border-radius: 3px 14px 3px 14px;
+  background: #314735;
+  color: white;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Animation */
+
 @keyframes organicFloat {
-  0% {
+  from {
     transform: rotate(0deg) translate(0,0) scale(1);
   }
-  100% {
+  to {
     transform: rotate(18deg) translate(18px,12px) scale(1.12);
   }
 }
@@ -111,158 +545,333 @@ body {
   }
 }
 
- 
-/* Natural / botanical art direction */
-body{background:var(--bg);background-image:radial-gradient(ellipse at 8% 8%,rgba(166,181,147,.14),transparent 28%),radial-gradient(ellipse at 92% 45%,rgba(194,184,145,.12),transparent 25%)}
-.wrap{max-width:1200px;padding-top:26px}
-.topline{border-bottom-color:#cbd3c5;color:var(--green-dark);letter-spacing:.23em}
-.hero-photo {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-  aspect-ratio: 1.51;
-  border-radius: 2px 112px 2px 112px;
-  background: #dfe6d9;
-  box-shadow: 0 18px 0 rgba(202,211,193,.34);  overflow: hidden;
-}
+/* Mobile */
 
-.hero-photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: right center;
-  display: block;
-}
+@media (max-width: 680px) {
+  .wrap {
+    padding: 17px 17px 42px;
+  }
 
-.hero-photo::after {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(255,255,255,.55);
-  border-radius: 2px 100px 2px 100px;
-  pointer-events: none;
-}
-.hero-copy{position:relative;padding:48px 0 48px 18px;z-index:1}
-.hero-copy:before{content:"";position:absolute;left:-18px;top:34px;width:1px;height:calc(100% - 68px);background:linear-gradient(180deg,transparent,#a8b69e 18%,#a8b69e 82%,transparent)}
-.eyebrow{display:flex;align-items:center;gap:10px;color:#72846a;letter-spacing:.2em}
-.eyebrow:before{content:"✳";font-size:13px;color:#9ba982;letter-spacing:0}
-.brand {
-  font-family: 'Lexend', sans-serif;
-  font-size: clamp(54px, 6.4vw, 82px);
-  font-weight: 600;
-  letter-spacing: -.09em;
-  color: #344b39;
-  line-height: .9;
-}
-.hero-rule{width:54px;height:1px;background:#9ba982;margin-bottom:23px}
-.hero-copy p{font-size:15px;color:#354338;line-height:1.9}
-.hero-copy small{color:#858d7d;letter-spacing:.08em}
-.photo-placeholder{background:linear-gradient(135deg,#e7ecdf,#d9e2d3);color:#4b6049}
-.photo-placeholder .sun{font-size:38px;color:#819477}
-.intro{margin-bottom:24px;align-items:center}
-.intro h2{font-size:24px;color:#344b39}
-.intro p{letter-spacing:.01em}
-.count{border-color:#c4cebd;background:rgba(255,255,255,.38);border-radius:99px;padding:9px 16px}
-.tabs{gap:8px;border-bottom-color:#d5ddcf;padding-bottom:16px}
-.tab{border:1px solid #d8dfd2;border-radius:99px;background:rgba(255,255,255,.34);padding:10px 17px;color:#687666}
-.tab.active{background:#405943;border-color:#405943;color:#fff}
-.section-title{margin:28px 0 16px;gap:13px}
-.section-title:before{content:"";width:4px;height:18px;border-radius:8px;background:#9aaa88}
-.section-title h3{color:#354a38;font-size:17px}
-.section-title span{color:#8b9882}
-.menu-grid{gap:10px}
-.menu-item{border-color:#e0e4da;background:rgba(255,255,251,.84);border-radius:3px 20px 3px 20px;padding:17px 19px;min-height:64px}
-.menu-item:hover{border-color:#aab99f;background:#f9fbf5}
-.menu-item .name{font-size:13px;color:#343d33}
-.menu-item .check{border-radius:50%;border-color:#cbd5c4}
-.menu-item.selected{border-color:#758b6e;background:#eaf0e5}
-.menu-item.selected .check{background:#405943;border-color:#405943}
-.selection{margin-top:58px;background:linear-gradient(125deg,#e9eee4,#f0f1e8);border:1px solid #d9e0d3;border-radius:4px 34px 4px 34px;padding:30px 32px}
-.selection h2{color:#354a38}
-.chip{border-radius:99px;background:#fbfcf8;border-color:#d5dfd0;color:#405641;padding:8px 13px}
-.note{border-radius:3px 14px 3px 14px;background:#fffefa;border-color:#d8e0d2}
-.send{border-radius:3px 18px 3px 18px;background:#405943;letter-spacing:.02em}
-.send:hover{background:#526d55}
-.footer{border-top-color:#d2dacd;color:#657563}
-.footer .closing{color:#405943}
-.toast{background:#314735;border-radius:3px 14px 3px 14px}
-@media(max-width:680px){
- .wrap{padding:17px 17px 42px}
- .hero{grid-template-columns:1fr;gap:0;margin:24px 0 48px}
- .hero-photo{min-height:0;aspect-ratio:1.51;border-radius:2px 62px 2px 62px;box-shadow:9px 10px 0 rgba(202,211,193,.34)}
- .hero-copy{padding:29px 5px 0 14px}
- .hero-copy:before{left:0;top:30px;height:calc(100% - 30px)}
- .brand{font-size:53px}
- .intro h2{font-size:20px}
- .tabs{gap:6px}
- .tab{padding:9px 13px;font-size:11px}
- .menu-grid{gap:7px}
- .menu-item{border-radius:3px 14px 3px 14px;padding:13px 11px;min-height:58px}
- .selection{padding:22px 17px;margin-top:40px;border-radius:4px 24px 4px 24px}
-}
-/* MOTION TEST */
+  .topline {
+    font-size: 9px;
+  }
 
-.brand {
-  animation: titleReveal 3s ease-in-out infinite alternate !important;
-}
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 0;
+    min-height: 0;
+    margin: 24px 0 48px;
+  }
 
-.hero::before {
-  animation: organicFloat 3s ease-in-out infinite alternate !important;
+  .hero-photo {
+    aspect-ratio: 1.51;
+    border-radius: 2px 62px 2px 62px;
+    box-shadow: 9px 10px 0 rgba(202,211,193,.34);
+  }
+
+  .hero-copy {
+    order: 1;
+    padding: 29px 5px 0 14px;
+  }
+
+  .hero-photo {
+    order: 0;
+  }
+
+  .hero-copy::before {
+    top: 30px;
+    left: 0;
+    height: calc(100% - 30px);
+  }
+
+  .brand {
+    margin-bottom: 20px;
+    font-size: 53px;
+  }
+
+  .hero-copy p {
+    font-size: 13px;
+  }
+
+  .intro h2 {
+    font-size: 20px;
+  }
+
+  .tabs {
+    gap: 6px;
+  }
+
+  .tab {
+    padding: 9px 13px;
+    font-size: 11px;
+  }
+
+  .menu-grid {
+    gap: 7px;
+  }
+
+  .menu-item {
+    min-height: 58px;
+    padding: 13px 11px;
+    border-radius: 3px 14px 3px 14px;
+  }
+
+  .selection {
+    margin-top: 40px;
+    padding: 22px 17px;
+    border-radius: 4px 24px 4px 24px;
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
 }
 </style>
 </head>
+
 <body>
 <main class="wrap">
-<div class="topline"><span>HANS'S DINING</span><span>A MENU MADE WITH LOVE</span></div>
-<header class="hero">
-  <div class="hero-copy">
-    <div class="eyebrow">A LITTLE MENU FOR YOU</div>
-    <h1 class="brand">HANS'S<br>DINING</h1>
-    <div class="hero-rule"></div>
-    <p>아빠가 드시고 싶은 메뉴를 선택해 주세요!</p>
-    <small>
-    중복 선택하여 카카오톡으로 주문서를 보내주시면<br>
-    쉐프 하윤이가 요리를 해드립니다.
-    </small>  </div>
-  <div class="hero-photo">
-    <div class="photo-placeholder" id="photoPlaceholder"><div class="sun">✳</div><strong>아빠와 함께한 사진을 넣어주세요</strong><span>사진 파일명을 family-photo.jpg로 저장하면 여기에 표시돼요.</span></div>
-    <img src="family-photo.jpg?v=3" alt="아빠와 함께한 사진" onload="document.getElementById('photoPlaceholder').style.display='none'" onerror="this.style.display='none'" />  </div>
-</header>
-<div class="intro"><div><h2>오늘의 메뉴 고르기</h2><p>먹고 싶은 메뉴를 눌러 담아주세요.</p></div><div class="count" id="count">0개 선택</div></div>
-<nav class="tabs" id="tabs"></nav>
-<section id="menuArea"></section>
-<section class="selection">
-  <div class="selection-head"><h2>아빠의 주문서</h2><button class="clear" id="clear">처음부터 다시 고르기</button></div>
-  <div class="selected-list" id="selectedList"><p class="empty">아직 선택한 메뉴가 없어요.</p></div>
-  <label class="note-label" for="note">딸에게 남기는 한마디</label>
-  <textarea class="note" id="note" placeholder="추가로 드시고 싶은 메뉴나 부탁할 내용을 적어주세요."></textarea>
-  <button class="send" id="send">딸에게 주문서 보내기　→</button>
-  <p class="hint">선택한 메뉴를 카카오톡 등으로 공유할 수 있어요.</p>
-</section>
-<footer class="footer"><div class="closing">제때 꼭 식사 챙겨드십시오!</div><p>아빠의 든든한 한 끼를 위해, 아빠 딸 하윤이가.</p></footer>
+
+  <div class="topline">
+    <span>HANS'S DINING</span>
+    <span>A MENU MADE WITH LOVE</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">A LITTLE MENU FOR YOU</div>
+      <h1 class="brand">HANS'S<br>DINING</h1>
+      <div class="hero-rule"></div>
+      <p>아빠가 드시고 싶은 메뉴를 선택해 주세요!</p>
+      <small>
+        중복 선택하여 카카오톡으로 주문서를 보내주시면<br>
+        쉐프 하윤이가 요리를 해드립니다.
+      </small>
+    </div>
+
+    <div class="hero-photo">
+      <div class="photo-placeholder" id="photoPlaceholder">
+        <div class="sun">✳</div>
+        <strong>아빠와 함께한 사진을 넣어주세요</strong>
+        <span>사진 파일명을 family-photo.jpg로 저장하면 여기에 표시돼요.</span>
+      </div>
+      <img
+        src="family-photo.jpg?v=3"
+        alt="아빠와 함께한 사진"
+        onload="document.getElementById('photoPlaceholder').style.display='none'"
+        onerror="this.style.display='none'"
+      >
+    </div>
+  </header>
+
+  <div class="intro">
+    <div>
+      <h2>오늘의 메뉴 고르기</h2>
+      <p>먹고 싶은 메뉴를 눌러 담아주세요.</p>
+    </div>
+    <div class="count" id="count">0개 선택</div>
+  </div>
+
+  <nav class="tabs" id="tabs"></nav>
+  <section id="menuArea"></section>
+
+  <section class="selection">
+    <div class="selection-head">
+      <h2>아빠의 주문서</h2>
+      <button class="clear" id="clear">처음부터 다시 고르기</button>
+    </div>
+
+    <div class="selected-list" id="selectedList">
+      <p class="empty">아직 선택한 메뉴가 없어요.</p>
+    </div>
+
+    <label class="note-label" for="note">딸에게 남기는 한마디</label>
+    <textarea
+      class="note"
+      id="note"
+      placeholder="추가로 드시고 싶은 메뉴나 부탁할 내용을 적어주세요."
+    ></textarea>
+
+    <button class="send" id="send">딸에게 주문서 보내기　→</button>
+    <p class="hint">선택한 메뉴를 카카오톡 등으로 공유할 수 있어요.</p>
+  </section>
+
+  <footer class="footer">
+    <div class="closing">제때 꼭 식사 챙겨드십시오!</div>
+    <p>아빠의 든든한 한 끼를 위해, 아빠 딸 하윤이가.</p>
+  </footer>
+
 </main>
+
 <div class="toast" id="toast"></div>
+
 <script>
-const categories=[
-{name:'국 · 찌개 · 탕',sub:'SOUP & STEW',items:['참치 김치찌개','돼지고기 김치찌개','소고기뭇국','소고기 미역국','된장찌개','차돌박이 된장찌개','순두부찌개','돼지고기 고추장찌개','계란국']},
-{name:'카레 · 한 그릇',sub:'ONE-POT MEALS',items:['돼지고기 카레']},
-{name:'찜 · 조림',sub:'BRAISED & SIMMERED',items:['돼지고기 두부 김치찜','소고기 장조림','돼지갈비찜','간장찜닭','닭볶음탕','간장 두부조림','매콤 두부조림','메추리알 장조림','계란장조림']},
-{name:'고기 · 볶음 반찬',sub:'STIR-FRIED SIDES',items:['제육볶음','소불고기','고추장 불고기','두부김치','어묵볶음','소시지야채볶음']},
-{name:'나물 · 곁들임',sub:'SIDE DISHES',items:['시금치나물','숙주나물','도라지무침','애호박볶음','계란찜','계란말이','콩나물무침']}
+const categories = [
+  {
+    name: '국 · 찌개 · 탕',
+    sub: 'SOUP & STEW',
+    items: [
+      '참치 김치찌개', '돼지고기 김치찌개', '소고기뭇국',
+      '소고기 미역국', '된장찌개', '차돌박이 된장찌개',
+      '순두부찌개', '돼지고기 고추장찌개', '계란국'
+    ]
+  },
+  {
+    name: '카레 · 한 그릇',
+    sub: 'ONE-POT MEALS',
+    items: ['돼지고기 카레']
+  },
+  {
+    name: '찜 · 조림',
+    sub: 'BRAISED & SIMMERED',
+    items: [
+      '돼지고기 두부 김치찜', '소고기 장조림', '돼지갈비찜',
+      '간장찜닭', '닭볶음탕', '간장 두부조림',
+      '매콤 두부조림', '메추리알 장조림', '계란장조림'
+    ]
+  },
+  {
+    name: '고기 · 볶음 반찬',
+    sub: 'STIR-FRIED SIDES',
+    items: [
+      '제육볶음', '소불고기', '고추장 불고기',
+      '두부김치', '어묵볶음', '소시지야채볶음'
+    ]
+  },
+  {
+    name: '나물 · 곁들임',
+    sub: 'SIDE DISHES',
+    items: [
+      '시금치나물', '숙주나물', '도라지무침',
+      '애호박볶음', '계란찜', '계란말이', '콩나물무침'
+    ]
+  }
 ];
-let selected=new Set();let active=0;
-const tabs=document.getElementById('tabs'),area=document.getElementById('menuArea');
-function render(){tabs.innerHTML=categories.map((c,i)=>`<button class="tab ${i===active?'active':''}" data-tab="${i}">${c.name}</button>`).join('');const c=categories[active];area.innerHTML=`<div class="section-title"><h3>${c.name}</h3><span>${c.sub}</span></div><div class="menu-grid">${c.items.map(item=>`<button class="menu-item ${selected.has(item)?'selected':''}" data-item="${item}"><span class="name">${item}</span><span class="check">✓</span></button>`).join('')}</div>`;renderSelected();}
-function renderSelected(){document.getElementById('count').textContent=`${selected.size}개 선택`;const list=document.getElementById('selectedList');list.innerHTML=selected.size?[...selected].map(x=>`<span class="chip">${x}</span>`).join(''):'<p class="empty">아직 선택한 메뉴가 없어요.</p>';}
-tabs.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){active=+b.dataset.tab;render();}});
-area.addEventListener('click',e=>{const b=e.target.closest('[data-item]');if(!b)return;const item=b.dataset.item;selected.has(item)?selected.delete(item):selected.add(item);render();});
-document.getElementById('clear').addEventListener('click',()=>{selected.clear();document.getElementById('note').value='';render();});
-function orderText(){return `HANS'S DINING\n아빠의 메뉴 주문서\n\n${selected.size?[...selected].map(x=>'• '+x).join('\n'):'선택한 메뉴가 없습니다.'}\n\n추가 요청사항\n${document.getElementById('note').value.trim()||'없음'}\n\n기분이다~ 아빠가 용돈 짱 많이 주마!`;}
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300);}
-document.getElementById('send').addEventListener('click',async()=>{if(!selected.size){toast('메뉴를 하나 이상 선택해 주세요.');return;}const text=orderText();if(navigator.share){try{await navigator.share({title:"HANS'S DINING 주문서",text});}catch(err){if(err.name!=='AbortError')toast('공유를 완료하지 못했어요.');}}else{try{await navigator.clipboard.writeText(text);toast('주문서를 복사했어요. 카카오톡에 붙여넣어 주세요!');}catch(e){window.prompt('아래 주문서를 복사해 카카오톡으로 보내주세요.',text);}}});
+
+let selected = new Set();
+let active = 0;
+
+const tabs = document.getElementById('tabs');
+const area = document.getElementById('menuArea');
+
+function render() {
+  tabs.innerHTML = categories.map((category, index) => `
+    <button class="tab ${index === active ? 'active' : ''}" data-tab="${index}">
+      ${category.name}
+    </button>
+  `).join('');
+
+  const category = categories[active];
+
+  area.innerHTML = `
+    <div class="section-title">
+      <h3>${category.name}</h3>
+      <span>${category.sub}</span>
+    </div>
+    <div class="menu-grid">
+      ${category.items.map(item => `
+        <button class="menu-item ${selected.has(item) ? 'selected' : ''}" data-item="${item}">
+          <span class="name">${item}</span>
+          <span class="check">✓</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
+
+  renderSelected();
+}
+
+function renderSelected() {
+  document.getElementById('count').textContent = `${selected.size}개 선택`;
+
+  const list = document.getElementById('selectedList');
+
+  list.innerHTML = selected.size
+    ? [...selected].map(item => `<span class="chip">${item}</span>`).join('')
+    : '<p class="empty">아직 선택한 메뉴가 없어요.</p>';
+}
+
+tabs.addEventListener('click', event => {
+  const button = event.target.closest('[data-tab]');
+
+  if (button) {
+    active = Number(button.dataset.tab);
+    render();
+  }
+});
+
+area.addEventListener('click', event => {
+  const button = event.target.closest('[data-item]');
+
+  if (!button) return;
+
+  const item = button.dataset.item;
+
+  selected.has(item) ? selected.delete(item) : selected.add(item);
+
+  render();
+});
+
+document.getElementById('clear').addEventListener('click', () => {
+  selected.clear();
+  document.getElementById('note').value = '';
+  render();
+});
+
+function orderText() {
+  return `HANS'S DINING
+아빠의 메뉴 주문서
+
+${selected.size ? [...selected].map(item => '• ' + item).join('\n') : '선택한 메뉴가 없습니다.'}
+
+추가 요청사항
+${document.getElementById('note').value.trim() || '없음'}
+
+기분이다~ 아빠가 용돈 짱 많이 주마!`;
+}
+
+function toast(message) {
+  const element = document.getElementById('toast');
+
+  element.textContent = message;
+  element.classList.add('show');
+
+  setTimeout(() => {
+    element.classList.remove('show');
+  }, 2300);
+}
+
+document.getElementById('send').addEventListener('click', async () => {
+  if (!selected.size) {
+    toast('메뉴를 하나 이상 선택해 주세요.');
+    return;
+  }
+
+  const text = orderText();
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "HANS'S DINING 주문서",
+        text
+      });
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        toast('공유를 완료하지 못했어요.');
+      }
+    }
+  } else {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('주문서를 복사했어요. 카카오톡에 붙여넣어 주세요!');
+    } catch (error) {
+      window.prompt('아래 주문서를 복사해 카카오톡으로 보내주세요.', text);
+    }
+  }
+});
+
 render();
 </script>
 </body>
