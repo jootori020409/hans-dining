@@ -208,7 +208,7 @@ function renderSelected(){document.getElementById('count').textContent=`${select
 tabs.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){active=+b.dataset.tab;render();}});
 area.addEventListener('click',e=>{const b=e.target.closest('[data-item]');if(!b)return;const item=b.dataset.item;selected.has(item)?selected.delete(item):selected.add(item);render();});
 document.getElementById('clear').addEventListener('click',()=>{selected.clear();document.getElementById('note').value='';render();});
-function orderText(){return `HANS'S DINING\n아빠의 메뉴 주문서\n\n${selected.size?[...selected].map(x=>'• '+x).join('\n'):'선택한 메뉴가 없습니다.'}\n\n추가 요청사항\n${document.getElementById('note').value.trim()||'없음'}\n\n제때 꼭 식사 챙겨드십시오!`;}
+function orderText(){return `HANS'S DINING\n아빠의 메뉴 주문서\n\n${selected.size?[...selected].map(x=>'• '+x).join('\n'):'선택한 메뉴가 없습니다.'}\n\n추가 요청사항\n${document.getElementById('note').value.trim()||'없음'}\n\n기분이다~ 아빠가 용돈 짱 많이 주마`;}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300);}
 document.getElementById('send').addEventListener('click',async()=>{if(!selected.size){toast('메뉴를 하나 이상 선택해 주세요.');return;}const text=orderText();if(navigator.share){try{await navigator.share({title:"HANS'S DINING 주문서",text});}catch(err){if(err.name!=='AbortError')toast('공유를 완료하지 못했어요.');}}else{try{await navigator.clipboard.writeText(text);toast('주문서를 복사했어요. 카카오톡에 붙여넣어 주세요!');}catch(e){window.prompt('아래 주문서를 복사해 카카오톡으로 보내주세요.',text);}}});
 render();
